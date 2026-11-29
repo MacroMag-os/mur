@@ -1,0 +1,7 @@
+name=micropython
+version=1.24.1
+arch=arm64
+license=MIT
+description=Lightweight Python 3 implementation for CLI and constrained systems (ARM64)
+url=https://github.com/ryanwoodsmall/static-binaries/raw/master/aarch64/micropython
+bin=micropython
