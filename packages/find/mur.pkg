@@ -1,0 +1,7 @@
+name=find
+version=0.8.11
+arch=x86_64
+license=0BSD
+description=find command-line utility (Toybox)
+url=https://landley.net/toybox/bin/toybox-x86_64
+bin=find

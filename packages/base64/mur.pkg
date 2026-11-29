@@ -1,0 +1,7 @@
+name=base64
+version=0.8.11
+arch=x86_64
+license=0BSD
+description=base64 command-line utility (Toybox)
+url=https://landley.net/toybox/bin/toybox-x86_64
+bin=base64

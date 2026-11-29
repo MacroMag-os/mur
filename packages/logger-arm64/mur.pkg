@@ -1,0 +1,7 @@
+name=logger
+version=0.8.11
+arch=arm64
+license=0BSD
+description=logger command-line utility (Toybox ARM64)
+url=https://landley.net/toybox/bin/toybox-aarch64
+bin=logger
