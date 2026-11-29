@@ -1,0 +1,7 @@
+name=tcc
+version=0.9.27
+arch=x86_64
+license=LGPL-2.1
+description=Tiny C Compiler - fast, self-contained C compiler and script runner
+url=https://github.com/ryanwoodsmall/static-binaries/raw/master/x86_64/tcc
+bin=tcc

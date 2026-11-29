@@ -1,8 +1,7 @@
 name=micro
-version=2.0.15
+version=2.0.14
 arch=x86_64
 license=MIT
 description=Modern and intuitive terminal-based text editor
-url=https://github.com/MacroMag-os/mur/releases/download/binaries/micro-x86_64
+source_archive=https://github.com/zyedidia/micro/releases/download/v2.0.14/micro-2.0.14-linux64-static.tar.gz
 bin=micro
-
