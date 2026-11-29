@@ -5,3 +5,4 @@ license=LGPL-2.1
 description=Tiny C Compiler
 url=https://github.com/MacroMag-os/mur/releases/download/toolchains-v1/tcc-x86_64
 bin=tcc
+sha256=9939ebb790846d7e1c69cfabeb5c7049ac27ecda1d969661e50ba21df7bc1337

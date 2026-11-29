@@ -5,3 +5,4 @@ license=MIT
 description=Python 3 CLI (ARM64)
 url=https://github.com/MacroMag-os/mur/releases/download/toolchains-v1/micropython-arm64
 bin=micropython
+sha256=258abf22a149c9db6f9354aa70ad621b413da58b0e7ce606c66a061561c589a1

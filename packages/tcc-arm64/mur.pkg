@@ -5,3 +5,4 @@ license=LGPL-2.1
 description=Tiny C Compiler (ARM64)
 url=https://github.com/MacroMag-os/mur/releases/download/toolchains-v1/tcc-arm64
 bin=tcc
+sha256=bbf72e18b4b41ace4af1409350287b5ecd24e5aa749690e513b6bd63b1a01c2d
