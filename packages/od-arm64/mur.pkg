@@ -5,3 +5,4 @@ license=0BSD
 description=od command-line utility (Toybox ARM64)
 url=https://landley.net/toybox/bin/toybox-aarch64
 bin=od
+sha256=be360e78774c9ad599f2c0a606a2a7579840f9957ffccdc9898b0dd8e3f87e88

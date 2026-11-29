@@ -5,3 +5,4 @@ license=0BSD
 description=mv command-line utility (Toybox)
 url=https://landley.net/toybox/bin/toybox-x86_64
 bin=mv
+sha256=38e03ffd8aead8ca26833e1e5c90a9ea7250f3719c29d779ebff7aa55c9d2dac
