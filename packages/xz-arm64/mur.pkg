@@ -1,0 +1,7 @@
+name=xz
+version=5.6.2
+arch=arm64
+license=0BSD
+description=General-purpose data compression utility with high compression ratio (ARM64)
+url=https://github.com/ryanwoodsmall/static-binaries/raw/master/aarch64/xz
+bin=xz

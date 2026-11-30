@@ -1,0 +1,7 @@
+name=strace
+version=6.10
+arch=arm64
+license=LGPL-2.1
+description=Diagnostic and debugging userspace tracer for Linux syscalls (ARM64)
+url=https://github.com/ryanwoodsmall/static-binaries/raw/master/aarch64/strace
+bin=strace

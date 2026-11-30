@@ -1,0 +1,7 @@
+name=socat
+version=1.8.0.0
+arch=arm64
+license=GPL-2.0
+description=Multipurpose relay for bidirectional data transfer between channels (ARM64)
+url=https://github.com/ryanwoodsmall/static-binaries/raw/master/aarch64/socat
+bin=socat

@@ -1,8 +1,7 @@
 name=nc
-version=0.8.11
+version=1.10
 arch=arm64
-license=0BSD
-description=nc command-line utility (Toybox ARM64)
-url=https://landley.net/toybox/bin/toybox-aarch64
+license=BSD-3-Clause
+description=TCP/IP swiss army knife for network connections (ARM64)
+url=https://github.com/ryanwoodsmall/static-binaries/raw/master/aarch64/nc
 bin=nc
-sha256=be360e78774c9ad599f2c0a606a2a7579840f9957ffccdc9898b0dd8e3f87e88

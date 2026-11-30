@@ -1,0 +1,7 @@
+name=curl
+version=8.21.0
+arch=arm64
+license=MIT
+description=Command-line tool for transferring data with URLs (ARM64)
+url=https://github.com/moparisthebest/static-curl/releases/latest/download/curl-aarch64
+bin=curl

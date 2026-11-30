@@ -1,0 +1,7 @@
+name=ncdu
+version=1.19
+arch=arm64
+license=MIT
+description=NCurses disk usage analyzer written in C (ARM64)
+url=https://github.com/ryanwoodsmall/static-binaries/raw/master/aarch64/ncdu
+bin=ncdu

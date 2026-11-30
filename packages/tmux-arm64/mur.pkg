@@ -1,0 +1,7 @@
+name=tmux
+version=3.4
+arch=arm64
+license=ISC
+description=Terminal multiplexer for managing multiple shell sessions (ARM64)
+url=https://github.com/ryanwoodsmall/static-binaries/raw/master/aarch64/tmux
+bin=tmux
