@@ -5,3 +5,4 @@ license=MIT
 description=Maintained, feature-rich and performance oriented system information tool
 url=https://github.com/MacroMag-os/mur/releases/download/binaries/fastfetch-x86_64
 bin=fastfetch
+sha256=6d6bc0c400f4f7d3ab2a087ff9cffcf9927973fd6863cfdc8243842f3a49ab88
