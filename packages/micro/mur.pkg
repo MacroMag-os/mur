@@ -3,5 +3,5 @@ version=2.0.14
 arch=x86_64
 license=MIT
 description=Modern and intuitive terminal-based text editor
-source_archive=https://github.com/zyedidia/micro/releases/download/v2.0.14/micro-2.0.14-linux64-static.tar.gz
 bin=micro
+url=https://github.commicro-x86_64
