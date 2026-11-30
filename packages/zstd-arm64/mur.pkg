@@ -1,7 +1,0 @@
-name=zstd
-version=1.5.6
-arch=arm64
-license=BSD-3-Clause
-description=Fast lossless compression algorithm targeting real-time scenarios (ARM64)
-url=https://github.com/borestad/static-binaries/raw/main/aarch64/zstd
-bin=zstd

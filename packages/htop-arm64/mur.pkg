@@ -1,7 +1,0 @@
-name=htop
-version=3.3.0
-arch=arm64
-license=GPL-2.0
-description=Interactive text-mode process viewer and system monitor (ARM64)
-url=https://github.com/borestad/static-binaries/raw/main/aarch64/htop
-bin=htop
