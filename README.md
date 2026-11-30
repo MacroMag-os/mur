@@ -19,133 +19,90 @@
 ## 🖥 x86-64 (PC) 
 ## 📱 arm64 (Mobile) 
 
-## How to Add New Tools to MUR (Automated CI/CD)
+# MUR Package Repository
 
-Because MacroMag OS uses self-contained, statically linked binaries (`musl`, Rust, Go, C) for `x86_64` and `arm64`, adding packages is fully automated via `mur-autobuild.yml`. You only need to provide a `mur.pkg` manifest inside `packages/<package-name>/mur.pkg`.
+Official package index and manifest repository for the `mur` package manager in MacroMag OS.
 
-### Step 1: Write the `mur.pkg` Manifest
+## Repository Structure
 
-Choose the appropriate format based on how upstream distributes the binary:
-
-* **Option A: Archive (`.tar.gz`, `.tar.xz`, `.zip`)** – Use `source_archive=`; the CI/CD bot extracts the binary, publishes it, and fills in `url=` and `sha256=`.
-* **Option B: Raw Static Binary** – Use `url=`; the bot verifies the executable and appends `sha256=`.
-
-Example manifest structure:
-```ini
-name=ripgrep
-version=16.0.0
-arch=x86_64
-license=MIT
-description=Fast line-oriented regex search tool written in Rust
-source_archive=https://github.com
-bin=rg
-```
-
-**Key Fields:** `name`, `version`, `arch` (`x86_64`/`arm64`), `license`, `description`, `bin` (executable name in `/usr/bin/`), `source_archive`, `url`, and `sha256`.
-
-### Step 2: Submit a Pull Request
-
-1. Submit a PR containing your `packages/<package-name>/mur.pkg` file.
-2. The CI pipeline will automatically process the archive/binary, compute checksums, and update `index.json`.
-3. Users can then install the package:
-```bash
-mur sync
-mur install <package-name>
-```
-
-
-
-
-## How to Add New Tools to MUR
-
-Because MacroMag OS relies on self-contained, statically linked binaries (compiled with `musl`, Go, or Rust) instead of a legacy GNU userland, packages are structured as simple manifest files pointing directly to raw executables.
-
-### Step 1: Create a Package Directory
-
-Create a directory under `packages/` named after your tool, containing a `mur.pkg` manifest file:
+Each package is defined by a `mur.pkg` manifest file located inside the `packages/` directory:
 
 ```text
 packages/
-└── <package-name>/
-    └── mur.pkg
+  <package-name>/
+    mur.pkg
 ```
 
-### Step 2: Write the `mur.pkg` Manifest
+For packages supporting multiple architectures (`x86_64` and `arm64`), use architecture suffixes or separate directories (for example, `packages/<package-name>/mur.pkg` and `packages/<package-name>-arm64/mur.pkg`, or `mur.x86_64.pkg` and `mur.arm64.pkg` depending on the index generator configuration).
 
-The `url` field must point directly to a raw, executable binary rather than an archive format like `.tar.gz` or `.zip`.
+## Manifest Format (`mur.pkg`)
+
+A `mur.pkg` file uses simple `key=value` pairs without quotes.
+
+### Direct Binary Example
+
+Use `url` when the upstream release provides a standalone, statically linked binary (musl or static ELF):
 
 ```ini
 name=jq
-version=1.7.1
+version=1.8.2
 arch=x86_64
 license=MIT
 description=Lightweight and flexible command-line JSON processor
-url=https://github.com/Macromag-os/mur
+url=https://github.com/jqlang/jq/releases/latest/download/jq-linux-amd64
 bin=jq
-sha256=5942c9b0934f2a0ee22b87722805b359e6003c3db7f536ae6f5cd175e8cbd348
+sha256=optional_sha256_checksum
 ```
 
-#### Manifest Reference
+### Archive Example (`.tar.gz`, `.tgz`, `.apk`)
 
-* **`name`** / **`version`** / **`arch`**: Package identifier, upstream version, and target architecture (`x86_64` or `arm64`).
-* **`license`** / **`description`**: SPDX identifier and a short summary.
-* **`url`** / **`bin`**: Direct HTTPS link to the static binary and its installed filename in `/usr/bin/`.
-* **`sha256`**: Optional checksum verified automatically during installation.
+Use `source_archive` when the binary is packaged inside a gzipped tar archive or an Alpine `.apk` package. The `mur` client automatically extracts the archive and installs the binary matching the `bin` field into `/usr/bin/`:
 
-### Step 3: Sync and Install
+```ini
+name=fastfetch
+version=2.31.0
+arch=x86_64
+license=MIT
+description=Maintained, feature-rich and performance oriented system information tool
+source_archive=https://dl-cdn.alpinelinux.org/alpine/v3.21/community/x86_64/fastfetch-2.31.0-r0.apk
+bin=fastfetch
+```
 
-After committing your package or opening a PR, the repository index updates automatically. On your MacroMag OS machine, run:
+## Manifest Fields
 
-```bash
+- `name`: Package identifier used with `mur install <name>`.
+- `version`: Upstream package version string.
+- `arch`: Target CPU architecture (`x86_64` or `arm64`).
+- `license`: SPDX license identifier (e.g., `MIT`, `GPL-2.0`, `0BSD`, `Apache-2.0`).
+- `description`: Short one-line summary shown in `mur list` and `mur info`.
+- `url`: Direct download URL for a standalone binary.
+- `source_archive`: Download URL for a `.tar.gz`, `.tgz`, or `.apk` archive containing the binary.
+- `bin`: Name of the executable file to install into `/usr/bin/`.
+- `sha256` *(optional)*: Expected SHA-256 checksum of the downloaded file.
+
+## Binary Compatibility Requirements
+
+MacroMag OS uses the `musl` C standard library and does not include `glibc` by default.
+
+- Submit only statically linked binaries or binaries dynamically linked against `musl` (such as Alpine Linux `.apk` packages or `*-unknown-linux-musl` releases).
+- Standard `glibc` binaries (`*-unknown-linux-gnu`) will fail to execute with a shell syntax or missing interpreter error.
+- Verify the binary type before submitting using `file <binary>` or `ldd <binary>`.
+
+## How to Submit a New Package
+
+1. Fork the `MacroMag-os/mur` repository.
+2. Create a new directory under `packages/<package-name>/`.
+3. Add a valid `mur.pkg` manifest file inside that directory.
+4. Test the manifest locally or verify that the download URL returns HTTP 200 and points to a valid `musl`/static binary or archive.
+5. Commit your changes and open a Pull Request against the `main` branch.
+
+Once merged, the repository workflow regenerates `index.json`. Users can fetch the updated catalog on MacroMag OS by running:
+
+```sh
 mur sync
 mur install <package-name>
 ```
 
-### Where to Find Compatible Static Binaries (`x86_64`)
-
-Look for `static`, `musl`, or standalone Go/Rust releases from official project repositories (such as `jq`, `ripgrep`, `fzf`, and `age`) or curated static binary collections like `moparisthebest/static-curl` and `ryanwoodsmall/static-binaries`.
-
-
-## Usage on MacroMag OS
-
-From the VOS terminal (`root@macromag:~#`), you can manage packages directly using the native `mur` client:
-
-```bash
-mur sync              # Synchronize the local package database with GitHub
-mur list              # List all available and installed packages
-mur install <package> # Download and install a tool directly into /usr/bin
-mur remove <package>  # Uninstall a package from the system
-```
-
-*(You can also invoke MUR inside VOS object pipelines: `mur.sync()`, `mur.list()`, `mur.install("curl")`)*
-
----
-
-## How to Add New Tools to MUR
-
-Because MacroMag OS eliminates legacy GNU userland bloat and does not ship heavy compilers inside the base live ISO, packages in MUR are distributed as **self-contained, statically linked binaries**.
-
-### Step 1: Create a Package Directory
-Inside `MacroMag-os/mur`, create a new folder under `packages/` matching the exact command name of the tool:
-
-```text
-packages/
-└── <package-name>/
-    └── mur.pkg
-```
-
-### Step 2: Write the `mur.pkg` Manifest
-Create a file named `mur.pkg` inside your package directory:
-
-```ini
-name=curl
-version=8.7.1
-arch=x86_64
-license=MIT
-description=Command-line tool for transferring data with URLs
-url=https://github.com/moparisthebest/static-curl/releases/latest/download/curl-amd64
-bin=curl
-```
 
 ### Step 3: Update the Repository Index & Submit
 1. Run `rust collect.rs` (or let the GitHub Actions workflow run automatically on push) to regenerate `index.json`.
