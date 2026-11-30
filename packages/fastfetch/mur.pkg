@@ -5,3 +5,4 @@ license=MIT
 description=System information tool customized for MacroMag OS
 url=https://raw.githubusercontent.com/MacroMag-os/mur/main/packages/fastfetch/fastfetch-wrapper.sh
 bin=fastfetch
+sha256=39a512ddf207f964ab3bf409400db46ffd2317115c3b26edf9c33bfa6b7d1fc5
