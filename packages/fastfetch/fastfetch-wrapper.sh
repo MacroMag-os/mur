@@ -35,7 +35,7 @@ cat << 'CFG' > /tmp/macromag_ff.jsonc
   "modules": [
     "title",
     "separator",
-    { "type": "os", "key": "OS", "format": "MacroMag OS 0.1 LTS ({3})" },
+    { "type": "os", "key": "OS", "format": "MacroMag OS 0.1 LTS ({12})" },
     "host",
     "kernel",
     "uptime",
