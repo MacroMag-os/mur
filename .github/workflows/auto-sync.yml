@@ -1,0 +1,28 @@
+name: Auto-Sync MUR Packages & Index
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync versions from Alpine latest-stable
+        run: python3 sync_alpine.py
+      - name: Rebuild index.json via collect.rs
+        run: |
+          rustc collect.rs -o collect
+          ./collect
+          rm -f collect
+      - name: Commit updated packages and index.json
+        run: |
+          git config user.name "MacroMag Bot"
+          git config user.email "bot@macromag.org"
+          git add packages index.json
+          git commit -m "chore: auto-update MUR packages and index.json" || exit 0
+          git push
